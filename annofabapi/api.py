@@ -27,7 +27,6 @@ DEFAULT_WAITING_TIME_SECONDS_WITH_429_STATUS_CODE = 300
 
 def _read_mfa_code_from_stdin() -> str:
     """標準入力からMFAコードを読み込みます。"""
-    inputted_mfa_code = ""
     while inputted_mfa_code == "":
         inputted_mfa_code = input("Enter Annofab MFA Code: ")
     return inputted_mfa_code
