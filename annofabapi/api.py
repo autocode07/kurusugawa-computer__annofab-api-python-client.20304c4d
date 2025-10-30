@@ -611,9 +611,9 @@ class AnnofabApi(AbstractAnnofabApi):
         if response.status_code == requests.codes.forbidden and response.headers.get("server") == "CloudFront":
             query_params = {}
             if "/input_data_set/" in url:
-                query_params.update({"resource": "input_data_set"})
-            else:
                 query_params.update({"resource": "project"})
+            else:
+                query_params.update({"resource": "input_data_set"})
 
             _, r = self._get_signed_cookie(project_id, query_params=query_params)
             for cookie in r.cookies:
