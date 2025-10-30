@@ -97,11 +97,6 @@ def _log_error_response(arg_logger: logging.Logger, response: requests.Response)
         """
         文字列型であるrequest_bodyがJSON形式だとみなして、センシティブな情報をマスクします。
         """
-        try:
-            # JSON文字列だとみなして、Pythonオブジェクトへの変換を試みる
-            json_request_body = json.loads(str_request_body)
-        except JSONDecodeError:
-            return str_request_body
 
         return _create_request_body_for_logger(json_request_body)
 
