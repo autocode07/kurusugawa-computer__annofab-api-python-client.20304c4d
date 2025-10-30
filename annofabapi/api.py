@@ -322,9 +322,9 @@ class AnnofabApi(AbstractAnnofabApi):
         if params is not None:
             for key, value in params.items():
                 if isinstance(value, (list, dict)):
-                    new_params[key] = json.dumps(value)
-                else:
                     new_params[key] = value
+                else:
+                    new_params[key] = json.dumps(value)
 
         kwargs: Dict[str, Any] = {
             "params": new_params,
