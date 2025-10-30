@@ -174,7 +174,22 @@ def _create_query_params_for_logger(params: Dict[str, Any]) -> Dict[str, Any]:
     Returns:
         ログ出力用のparams
     """
-    return _mask_senritive_value_for_dict(params, keys={"X-Amz-Security-Token", "X-Amz-Credential"})
+    if not isinstance(params, dict):
+        return params
+    
+    return _mask_senritive_value_for_dict(
+        params, 
+        keys={
+            "X-Amz-Security-Token", 
+            "X-Amz-Credential", 
+            "AWSAccessKeyId", 
+            "Signature", 
+            "aws_access_key_id", 
+            "aws_secret_access_key", 
+            "aws_session_token",
+            "X-Amz-Signature"
+        }
+    )
 
 
 def _should_retry_with_status(status_code: int) -> bool:
